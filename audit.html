@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>사료 고증 및 전수 시각 검증 리포트 (585장) — Mummies and Pyramids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f6f3ec; --surface:#fff; --alt:#f1ece0; --text:#1c1915; --muted:#665e52; --border:#e3dac8; --accent:#c8961e; --accent-strong:#9f720d; --ng:#ffcc00; --ok:#15803d; --fix:#b45309; --note:#1d4ed8; }
+    html[data-theme="sepia"] { --bg:#efe6d5; --surface:#f8f1e3; --alt:#e8dcc4; --text:#34291c; --muted:#72614b; --border:#d9c8aa; --accent:#a6740e; --accent-strong:#855a07; }
+    html[data-theme="night"] { --bg:#121210; --surface:#1b1a17; --alt:#24221d; --text:#ece7dc; --muted:#a29a8c; --border:#333029; --accent:#f0be38; --accent-strong:#ffcc00; --ok:#4ade80; --fix:#fbbf24; --note:#60a5fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.55; }
+    .bar { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+    .ng { width:10px; height:16px; border:3px solid var(--ng); display:inline-block; }
+    .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .btn.active { background:var(--accent); color:#14120e; border-color:var(--accent); }
+    .wrap { max-width:1240px; margin:0 auto; padding:26px 18px 72px; }
+    h1 { font-family:'Cormorant Garamond',serif; font-size:2.2rem; margin:0 0 6px; }
+    h2 { font-family:'Cormorant Garamond',serif; font-size:1.65rem; margin:34px 0 12px; border-left:4px solid var(--ng); padding-left:12px; }
+    .sub { color:var(--muted); margin:0 0 20px; font-size:0.93rem; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:12px; margin-bottom:24px; }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; }
+    .kpi-num { font-size:1.85rem; font-weight:800; line-height:1.1; }
+    .kpi-lbl { font-size:0.78rem; color:var(--muted); margin-top:4px; font-weight:600; }
+    .ok { color:var(--ok); }
+    .fix { color:var(--fix); }
+    .note { color:var(--note); }
+
+    .crit-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:12px; }
+    .crit { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .crit-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+    .code-pill { font-size:0.72rem; font-weight:800; padding:2px 7px; border-radius:6px; background:var(--ng); color:#161410; }
+    .crit h3 { margin:0; font-size:0.95rem; }
+    .crit p { margin:0; font-size:0.81rem; color:var(--muted); }
+
+    .ch-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:12px; }
+    .ch-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+    .ch-top { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; }
+    .ch-top strong { font-size:0.95rem; }
+    .ch-pills { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px; }
+    .pill { font-size:0.72rem; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--alt); border:1px solid var(--border); }
+    .pill.p-ok { color:var(--ok); }
+    .pill.p-fix { color:var(--fix); border-color:var(--fix); }
+    .pill.p-note { color:var(--note); }
+    .ch-sum { font-size:0.82rem; color:var(--muted); margin:0; }
+
+    .fixed-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); gap:14px; }
+    .fix-card { background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--fix); border-radius:14px; overflow:hidden; display:flex; gap:14px; padding:14px; }
+    .fix-card img { width:112px; height:112px; border-radius:10px; object-fit:cover; flex-shrink:0; cursor:zoom-in; border:1px solid var(--border); }
+    .fix-body { font-size:0.82rem; display:flex; flex-direction:column; gap:5px; }
+    .fix-body .meta { font-weight:800; color:var(--accent-strong); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .fix-body .sent { font-style:italic; color:var(--muted); font-size:0.78rem; }
+    .fix-body .res { color:var(--ok); font-weight:700; font-size:0.78rem; }
+
+    .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+    .controls select, .controls input { padding:8px 12px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.86rem; }
+    .controls input { flex:1; min-width:220px; }
+
+    .scene-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+    .sc-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; gap:12px; }
+    .sc-card img { width:78px; height:78px; border-radius:8px; object-fit:cover; flex-shrink:0; cursor:zoom-in; border:1px solid var(--border); }
+    .sc-info { min-width:0; font-size:0.8rem; display:flex; flex-direction:column; gap:4px; }
+    .sc-head { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
+    .sc-num { font-weight:800; color:var(--accent-strong); text-decoration:none; }
+    .sc-sent { color:var(--muted); font-size:0.76rem; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+
+    .ref-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:12px; }
+    .ref-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    .ref-card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; cursor:zoom-in; }
+    .ref-body { padding:12px; font-size:0.82rem; }
+
+    .lb { position:fixed; inset:0; background:rgba(0,0,0,0.88); display:none; align-items:center; justify-content:center; z-index:900; padding:20px; cursor:zoom-out; }
+    .lb.open { display:flex; }
+    .lb img { max-width:95vw; max-height:92vh; border-radius:10px; }
+    @media (max-width:600px) { .fix-card { flex-direction:column; } .fix-card img { width:100%; height:auto; aspect-ratio:1/1; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 사료 고증·검증 리포트</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="index.html">← 원문 리더</a>
+      <a class="btn" href="characters.html">캐릭터 시트</a>
+      <a class="btn" href="backgrounds.html">배경 시트</a>
+      <a class="btn" href="vocabulary.html">단어장</a>
+      <button class="btn" id="themeBtn">테마 전환</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Historical Accuracy &amp; Archival Verification Report</h1>
+    <p class="sub" id="reportSub"></p>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <h2>1. 8대 이집트학 사료 고증 검증 기준</h2>
+    <section class="crit-grid" id="critGrid"></section>
+
+    <h2>2. 고증 오류 적발 및 재생성 교정 완료 목록 (10건 · 100% 교정)</h2>
+    <p class="sub">전수 시각 검수 과정에서 시대착오(고왕국 기마·수레, 고대 무덤 내 근현대 허리케인 랜턴, 현대 관광객 혼입, 선왕조 자연 미라 문맥 오류, 1922년 발굴 현장 내 살아 있는 파라오 혼재)가 확인된 10개 컷을 즉시 재생성·1:1 재크롭하여 전량 교정 완료했습니다.</p>
+    <section class="fixed-grid" id="fixedGrid"></section>
+
+    <h2>3. 챕터별 전수 고증 검증 요약 (13개 섹션 · 566장면)</h2>
+    <section class="ch-list" id="chList"></section>
+
+    <h2>4. 캐릭터·배경 기준 시트 19장 검증 결과</h2>
+    <section class="ref-grid" id="refGrid"></section>
+
+    <h2>5. 전체 566장면 상세 검증 로그 (검색·필터)</h2>
+    <div class="controls">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="statusTabs">
+        <button class="btn active" data-st="ALL">전체 (566)</button>
+        <button class="btn" data-st="FIXED">오류 교정 완료 (10)</button>
+        <button class="btn" data-st="NOTE">사료 보충 참고 (21)</button>
+        <button class="btn" data-st="PASS">1차 고증 통과 (535)</button>
+      </div>
+      <select id="chFilter"><option value="0">전체 챕터 (13개)</option></select>
+      <input id="qInput" placeholder="장면 번호(#380), 원문 키워드, 고증 내용 검색..." />
+    </div>
+    <p class="sub" id="logCount" style="margin-bottom:10px;"></p>
+    <section class="scene-grid" id="sceneGrid"></section>
+  </main>
+
+  <div class="lb" id="lightbox"><img id="lbImg" alt="확대 보기" /></div>
+
+  <script src="data/audit_data.js"></script>
+  <script>
+    const STORE_KEY = 'mp_natgeo_reader_v1';
+    const themes = ['paper', 'sepia', 'night'];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) {}
+    let curTheme = saved.theme || 'paper';
+    document.documentElement.setAttribute('data-theme', curTheme);
+    document.getElementById('themeBtn').onclick = () => {
+      curTheme = themes[(themes.indexOf(curTheme) + 1) % themes.length];
+      document.documentElement.setAttribute('data-theme', curTheme);
+      saved.theme = curTheme;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+    };
+
+    const A = window.AUDIT_DATA;
+    const S = A.summary;
+
+    document.getElementById('reportSub').textContent =
+      `검증 일자: ${A.auditDate} · 총 검수 대상: ${S.totalImages}장 (본문 1:1 삽화 ${S.totalScenes}장 + 캐릭터·배경 기준 시트 ${S.totalRefs}장) · 미해결 고증 오류: ${S.unresolvedErrors}건`;
+
+    document.getElementById('kpiGrid').innerHTML = [
+      { num: `${S.totalImages}장`, lbl: '전수 시각 검수 완료 (100%)', cls: '' },
+      { num: `${S.scenePass + S.refPass}장`, lbl: '1차 검수 즉시 통과 (PASS)', cls: 'ok' },
+      { num: `${S.sceneFixed}건`, lbl: '고증 오류 적발 → 재생성 교정 완료 (FIXED)', cls: 'fix' },
+      { num: `${S.sceneNote + S.refNote}건`, lbl: '교육적 사료 보충 참고 (NOTE)', cls: 'note' },
+      { num: '0건', lbl: '최종 미해결 사료 오류 (100% 정합)', cls: 'ok' }
+    ].map(k => `<div class="kpi"><div class="kpi-num ${k.cls}">${k.num}</div><div class="kpi-lbl">${k.lbl}</div></div>`).join('');
+
+    document.getElementById('critGrid').innerHTML = A.criteria.map(c => `
+      <div class="crit">
+        <div class="crit-head"><span class="code-pill">${c.id}</span><h3>${c.name}</h3></div>
+        <p>${c.desc}</p>
+      </div>
+    `).join('');
+
+    const fixedItems = A.scenes.filter(s => s.status === 'FIXED');
+    document.getElementById('fixedGrid').innerHTML = fixedItems.map(it => `
+      <article class="fix-card">
+        <img src="illustrations/${it.scene_id}.webp" alt="Scene #${it.scene}" onclick="openLb('illustrations/${it.scene_id}.webp')" loading="lazy" />
+        <div class="fix-body">
+          <div class="meta">
+            <a href="index.html#scene=${it.scene}" style="color:inherit;text-decoration:none;">Scene #${it.scene} ↗</a>
+            <span class="code-pill">${it.code}</span>
+            <span class="pill p-fix">교정 완료</span>
+          </div>
+          <div class="sent">"${it.text}"</div>
+          <div><strong>적발 사유:</strong> ${it.detail_ko}</div>
+          <div class="res">✓ ${it.resolution_ko}</div>
+        </div>
+      </article>
+    `).join('');
+
+    document.getElementById('chList').innerHTML = A.chapters.map(c => `
+      <article class="ch-card">
+        <div class="ch-top"><strong>Ch.${c.index} · ${c.title}</strong><span style="font-size:0.78rem;color:var(--muted);">${c.total}장면</span></div>
+        <div class="ch-pills">
+          <span class="pill p-ok">PASS ${c.pass}</span>
+          ${c.fixed ? `<span class="pill p-fix">교정 완료 ${c.fixed}</span>` : ''}
+          ${c.note ? `<span class="pill p-note">참고 ${c.note}</span>` : ''}
+        </div>
+        <p class="ch-sum">${c.summary_ko}</p>
+      </article>
+    `).join('');
+
+    document.getElementById('refGrid').innerHTML = A.refs.map(r => `
+      <article class="ref-card">
+        <img src="${r.img}" alt="${r.id}" onclick="openLb('${r.img}')" loading="lazy" />
+        <div class="ref-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <strong>${r.id}</strong>
+            <span class="pill ${r.status === 'PASS' ? 'p-ok' : 'p-note'}">${r.status} · ${r.code}</span>
+          </div>
+          <div style="color:var(--muted);">${r.note_ko}</div>
+        </div>
+      </article>
+    `).join('');
+
+    const chSel = document.getElementById('chFilter');
+    A.chapters.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = String(c.index);
+      opt.textContent = `Ch.${c.index} · ${c.title} (${c.total})`;
+      chSel.appendChild(opt);
+    });
+
+    let activeSt = 'ALL';
+    function renderScenes() {
+      const chVal = +chSel.value;
+      const q = document.getElementById('qInput').value.trim().toLowerCase();
+      const filtered = A.scenes.filter(s => {
+        if (activeSt !== 'ALL' && s.status !== activeSt) return false;
+        if (chVal && s.chapter !== chVal) return false;
+        if (!q) return true;
+        return (`#${s.scene}`).includes(q)
+          || s.text.toLowerCase().includes(q)
+          || s.detail_ko.toLowerCase().includes(q)
+          || s.code.toLowerCase().includes(q);
+      });
+      document.getElementById('logCount').textContent = `표시 중: ${filtered.length} / ${A.scenes.length}장면 (클릭 시 1:1 원본 확대 또는 리더 이동)`;
+      document.getElementById('sceneGrid').innerHTML = filtered.map(s => {
+        const pCls = s.status === 'FIXED' ? 'p-fix' : s.status === 'NOTE' ? 'p-note' : 'p-ok';
+        const pLbl = s.status === 'FIXED' ? `교정 완료 (${s.code})` : s.status === 'NOTE' ? `사료 참고 (${s.code})` : 'PASS';
+        return `
+          <article class="sc-card">
+            <img src="illustrations/${s.scene_id}.webp" alt="Scene #${s.scene}" onclick="openLb('illustrations/${s.scene_id}.webp')" loading="lazy" />
+            <div class="sc-info">
+              <div class="sc-head">
+                <a class="sc-num" href="index.html#scene=${s.scene}">Scene #${s.scene} ↗</a>
+                <span class="pill ${pCls}">${pLbl}</span>
+              </div>
+              <div class="sc-sent">${s.text}</div>
+              <div style="font-size:0.76rem;">${s.detail_ko}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('statusTabs').onclick = e => {
+      const b = e.target.closest('[data-st]');
+      if (!b) return;
+      activeSt = b.dataset.st;
+      document.querySelectorAll('#statusTabs .btn').forEach(x => x.classList.toggle('active', x === b));
+      renderScenes();
+    };
+    chSel.onchange = renderScenes;
+    document.getElementById('qInput').oninput = renderScenes;
+
+    window.openLb = src => { document.getElementById('lbImg').src = src; document.getElementById('lightbox').classList.add('open'); };
+    document.getElementById('lightbox').onclick = () => document.getElementById('lightbox').classList.remove('open');
+
+    renderScenes();
+  </script>
+</body>
+</html>
