@@ -3,36 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>핵심 단어장 — Mummies and Pyramids</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>초등 2–3학년 핵심 단어장 &amp; 발음 독음 — Mummies and Pyramids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f6f3ec; --surface:#fff; --alt:#f1ece0; --text:#1c1915; --muted:#665e52; --border:#e3dac8; --accent:#c8961e; --ng:#ffcc00; }
-    html[data-theme="sepia"] { --bg:#efe6d5; --surface:#f8f1e3; --alt:#e8dcc4; --text:#34291c; --muted:#72614b; --border:#d9c8aa; }
-    html[data-theme="night"] { --bg:#121210; --surface:#1b1a17; --alt:#24221d; --text:#ece7dc; --muted:#a29a8c; --border:#333029; }
+    :root { --bg:#f6f3ec; --surface:#fff; --alt:#f1ece0; --text:#1c1915; --muted:#665e52; --border:#e3dac8; --accent:#c8961e; --accent-strong:#9f720d; --ng:#ffcc00; }
+    html[data-theme="sepia"] { --bg:#efe6d5; --surface:#f8f1e3; --alt:#e8dcc4; --text:#34291c; --muted:#72614b; --border:#d9c8aa; --accent:#a6740e; --accent-strong:#855a07; }
+    html[data-theme="night"] { --bg:#121210; --surface:#1b1a17; --alt:#24221d; --text:#ece7dc; --muted:#a29a8c; --border:#333029; --accent:#f0be38; --accent-strong:#ffcc00; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; }
     .bar { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
     .ng { width:10px; height:16px; border:3px solid var(--ng); display:inline-block; }
     .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.82rem; font-weight:600; cursor:pointer; }
-    .wrap { max-width:1040px; margin:0 auto; padding:24px 18px 60px; }
-    h1 { font-family:'Cormorant Garamond',serif; font-size:2rem; margin:0 0 12px; }
-    .search { width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.95rem; margin-bottom:18px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; }
-    .head { display:flex; justify-content:space-between; align-items:baseline; }
-    .word { font-size:1.1rem; font-weight:800; color:var(--accent); }
-    .pos { font-size:0.76rem; color:var(--muted); font-style:italic; }
-    .ipa { font-size:0.78rem; color:var(--muted); margin:2px 0 6px; }
-    .ko { font-weight:700; font-size:0.92rem; margin-bottom:4px; }
-    .en { font-size:0.8rem; color:var(--muted); margin-bottom:8px; }
-    .scenes { display:flex; gap:5px; flex-wrap:wrap; }
-    .sc { font-size:0.72rem; padding:2px 6px; border-radius:6px; background:var(--alt); color:var(--text); text-decoration:none; border:1px solid var(--border); }
+    .btn.active { background:var(--accent); color:#14120e; border-color:var(--accent); }
+    .wrap { max-width:1160px; margin:0 auto; padding:24px 18px 60px; }
+    h1 { font-family:'Cormorant Garamond',serif; font-size:2.1rem; margin:0 0 6px; }
+    .sub { color:var(--muted); margin:0 0 16px; font-size:0.9rem; line-height:1.5; }
+    .tip { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--ng); border-radius:10px; padding:11px 14px; font-size:0.84rem; margin-bottom:16px; line-height:1.5; }
+    .stress { color:var(--accent-strong); font-weight:800; text-decoration:underline; text-underline-offset:2px; }
+    .controls { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .search { width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.94rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:14px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:15px; display:flex; flex-direction:column; gap:7px; }
+    .card.cat-proper { border-top:3px solid var(--ng); }
+    .head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .word { font-size:1.18rem; font-weight:800; color:var(--accent-strong); }
+    .pos { font-size:0.74rem; color:var(--muted); font-style:italic; margin-left:5px; }
+    .cat-pill { font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--alt); color:var(--accent-strong); border:1px solid var(--border); white-space:nowrap; }
+    .say-row { display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--alt); padding:6px 10px; border-radius:8px; }
+    .say { font-size:0.9rem; font-weight:600; letter-spacing:0.02em; }
+    .spk { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:6px; padding:3px 8px; font-size:0.76rem; font-weight:600; cursor:pointer; }
+    .spk:hover { background:var(--ng); color:#14120e; border-color:var(--accent); }
+    .ko { font-weight:700; font-size:0.93rem; }
+    .en { font-size:0.81rem; color:var(--muted); line-height:1.45; }
+    .scenes { display:flex; gap:5px; flex-wrap:wrap; margin-top:auto; padding-top:4px; }
+    .sc { font-size:0.72rem; padding:2px 7px; border-radius:6px; background:var(--alt); color:var(--text); text-decoration:none; border:1px solid var(--border); }
+    .sc:hover { border-color:var(--accent); }
   </style>
 </head>
 <body>
   <header class="bar">
-    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 핵심 단어장</div>
+    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 초등 2–3학년 단어장 &amp; 발음 독음</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="index.html">← 원문 리더</a>
       <a class="btn" href="characters.html">캐릭터 시트</a>
@@ -40,11 +52,26 @@
       <button class="btn" id="themeBtn">테마 전환</button>
     </div>
   </header>
+
   <main class="wrap">
-    <h1>Egyptology & Reading Glossary</h1>
-    <input class="search" id="q" placeholder="단어 또는 한국어 뜻 검색 (예: pyramid, natron, 미라, 사제)..." />
+    <h1>Grade 2–3 Vocabulary &amp; Pronunciation Guide</h1>
+    <p class="sub" id="metaDesc"></p>
+
+    <div class="tip">
+      <strong>대문자·소문자 강세 독음 읽는 법:</strong>
+      <strong>대문자</strong> 부분을 강하고 또렷하게 읽습니다.
+      예) <strong>Tutankhamun</strong> → <code>too-tahn-<span class="stress">KAH</span>-mun</code> ·
+      <strong>hieroglyphics</strong> → <code>hy-ruh-<span class="stress">GLIF</span>-iks</code> ·
+      <strong>Egyptologist</strong> → <code>ee-jip-<span class="stress">TAH</span>-luh-jist</code>
+    </div>
+
+    <div class="controls">
+      <div class="tabs" id="catTabs"></div>
+      <input class="search" id="q" placeholder="영어 단어, 발음 독음(KAH, GLIF), 한국어 뜻 검색..." />
+    </div>
     <div class="grid" id="list"></div>
   </main>
+
   <script src="data/vocab_data.js"></script>
   <script>
     const STORE_KEY = 'mp_natgeo_reader_v1';
@@ -59,21 +86,85 @@
       saved.theme = curTheme;
       try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
     };
-    const items = Object.values(window.VOCAB_DATA || {}).sort((a,b) => a.word.localeCompare(b.word));
-    function render(filter = '') {
-      const s = filter.trim().toLowerCase();
-      const filtered = items.filter(it => !s || it.word.includes(s) || it.ko.toLowerCase().includes(s) || it.en.toLowerCase().includes(s));
-      document.getElementById('list').innerHTML = filtered.map(it => `
-        <article class="card">
-          <div class="head"><span class="word">${it.word}</span><span class="pos">${it.pos} · ${it.count}회</span></div>
-          <div class="ipa">${it.ipa}</div>
+
+    const PACK = window.VOCAB_PACK || { entries: [], meta: {} };
+    const ALL = PACK.entries || [];
+    const counts = {
+      all: ALL.length,
+      proper: ALL.filter(e => e.cat === 'proper').length,
+      egypt: ALL.filter(e => e.cat === 'egypt').length,
+      g23: ALL.filter(e => e.cat === 'g23').length
+    };
+    document.getElementById('metaDesc').textContent =
+      `미국 초등 2–3학년 읽기 수준 기준으로 566개 원문 전체에서 엄선한 ${counts.all}개 핵심 어휘 (고유명사·발음주의 ${counts.proper} · 고대 이집트 핵심어 ${counts.egypt} · 초등 2–3학년 필수어휘 ${counts.g23})`;
+
+    let activeCat = 'all';
+    const tabDefs = [
+      ['all', `전체 (${counts.all})`],
+      ['proper', `고유명사·발음 주의 (${counts.proper})`],
+      ['egypt', `고대 이집트 핵심어 (${counts.egypt})`],
+      ['g23', `초등 2–3학년 필수 어휘 (${counts.g23})`]
+    ];
+    document.getElementById('catTabs').innerHTML = tabDefs.map(([k, lbl]) =>
+      `<button class="btn ${k === 'all' ? 'active' : ''}" data-cat="${k}">${lbl}</button>`
+    ).join('');
+
+    function fmtSay(s) {
+      return String(s || '').replace(/([A-Z]{2,})/g, '<span class="stress">$1</span>');
+    }
+
+    function catLabel(c) {
+      return c === 'proper' ? '고유명사·발음주의' : c === 'egypt' ? '이집트 핵심어' : '초등 2–3학년';
+    }
+
+    function render() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const list = ALL.filter(it => {
+        if (activeCat !== 'all' && it.cat !== activeCat) return false;
+        if (!q) return true;
+        return it.word.toLowerCase().includes(q)
+          || (it.say || '').toLowerCase().includes(q)
+          || (it.ko || '').toLowerCase().includes(q)
+          || (it.en || '').toLowerCase().includes(q);
+      });
+      document.getElementById('list').innerHTML = list.map(it => `
+        <article class="card cat-${it.cat}">
+          <div class="head">
+            <div><span class="word">${it.word}</span><span class="pos">${it.pos}</span></div>
+            <span class="cat-pill">${catLabel(it.cat)}</span>
+          </div>
+          <div class="say-row">
+            <span class="say">${fmtSay(it.say)}</span>
+            <button class="spk" type="button" onclick="speakWord(${JSON.stringify(it.word).replace(/"/g, '&quot;')})">🔊 듣기</button>
+          </div>
           <div class="ko">${it.ko}</div>
           <div class="en">${it.en}</div>
-          <div class="scenes">${it.scenes.slice(0, 6).map(n => `<a class="sc" href="index.html#scene=${n}">#${n}</a>`).join('')}</div>
+          <div class="scenes">
+            ${it.scenes.slice(0, 6).map(n => `<a class="sc" href="index.html#scene=${n}">Scene #${n}</a>`).join('')}
+            ${it.count > 6 ? `<span class="sc" style="opacity:0.7;">+${it.count - 6}</span>` : ''}
+          </div>
         </article>
       `).join('');
     }
-    document.getElementById('q').oninput = e => render(e.target.value);
+
+    window.speakWord = w => {
+      try {
+        window.speechSynthesis?.cancel();
+        const u = new SpeechSynthesisUtterance(w);
+        u.lang = 'en-US';
+        u.rate = 0.88;
+        window.speechSynthesis?.speak(u);
+      } catch (_) {}
+    };
+
+    document.getElementById('catTabs').onclick = e => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('#catTabs .btn').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    };
+    document.getElementById('q').oninput = render;
     render();
   </script>
 </body>

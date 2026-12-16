@@ -100,8 +100,10 @@
     const tokens = safe.split(/([A-Za-z]+)/);
     const out = tokens.map(tok => {
       const low = tok.toLowerCase();
-      if (VOCAB[low]) {
-        return `<span class="vocab-word" data-word="${low}">${tok}</span>`;
+      const entry = VOCAB[low];
+      if (entry) {
+        const cls = entry.cat === 'proper' ? 'vocab-word vocab-proper' : 'vocab-word';
+        return `<span class="${cls}" data-word="${low}">${tok}</span>`;
       }
       return tok;
     }).join('');
@@ -408,12 +410,17 @@
       const key = vw.dataset.word;
       const entry = VOCAB[key];
       if (!entry) return;
+      const catLabel = entry.cat === 'proper' ? '고유명사·발음주의' : entry.cat === 'egypt' ? '이집트 핵심어' : '초등 2–3학년';
+      const sayHtml = escapeHtml(entry.say || '').replace(/([A-Z]{2,})/g, '<span class="vp-stress">$1</span>');
       vocabPopover.innerHTML = `
         <div class="vp-head">
-          <span class="vp-word">${escapeHtml(entry.word)}</span>
-          <span class="vp-pos">${escapeHtml(entry.pos)}</span>
+          <div><span class="vp-word">${escapeHtml(entry.word)}</span><span class="vp-pos">${escapeHtml(entry.pos)}</span></div>
+          <span class="vp-cat">${catLabel}</span>
         </div>
-        <div class="vp-ipa">${escapeHtml(entry.ipa)}</div>
+        <div class="vp-say-row">
+          <span class="vp-say">${sayHtml}</span>
+          <button class="vp-speak" type="button" data-speak="${escapeHtml(entry.word)}" title="원어민 발음 듣기">🔊 듣기</button>
+        </div>
         <div class="vp-ko">${escapeHtml(entry.ko)}</div>
         <div class="vp-en">${escapeHtml(entry.en)}</div>
       `;
@@ -427,6 +434,18 @@
       }
       vocabPopover.style.left = `${left}px`;
       vocabPopover.style.top = `${top}px`;
+      return;
+    }
+    const spkBtn = e.target.closest('[data-speak]');
+    if (spkBtn) {
+      e.stopPropagation();
+      try {
+        window.speechSynthesis?.cancel();
+        const u = new SpeechSynthesisUtterance(spkBtn.dataset.speak);
+        u.lang = 'en-US';
+        u.rate = 0.88;
+        window.speechSynthesis?.speak(u);
+      } catch (_) {}
       return;
     }
     if (!e.target.closest('#vocabPopover')) {
