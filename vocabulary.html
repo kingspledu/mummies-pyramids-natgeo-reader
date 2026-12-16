@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>초등 2–3학년 핵심 단어장 &amp; 발음 독음 — Mummies and Pyramids</title>
+  <title>난이도 상위 20% 핵심 단어장 &amp; 발음 독음 — Mummies and Pyramids</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root { --bg:#f6f3ec; --surface:#fff; --alt:#f1ece0; --text:#1c1915; --muted:#665e52; --border:#e3dac8; --accent:#c8961e; --accent-strong:#9f720d; --ng:#ffcc00; }
@@ -16,21 +16,26 @@
     .ng { width:10px; height:16px; border:3px solid var(--ng); display:inline-block; }
     .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.82rem; font-weight:600; cursor:pointer; }
     .btn.active { background:var(--accent); color:#14120e; border-color:var(--accent); }
-    .wrap { max-width:1160px; margin:0 auto; padding:24px 18px 60px; }
+    .wrap { max-width:1180px; margin:0 auto; padding:24px 18px 60px; }
     h1 { font-family:'Cormorant Garamond',serif; font-size:2.1rem; margin:0 0 6px; }
-    .sub { color:var(--muted); margin:0 0 16px; font-size:0.9rem; line-height:1.5; }
+    .sub { color:var(--muted); margin:0 0 14px; font-size:0.9rem; line-height:1.5; }
     .tip { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--ng); border-radius:10px; padding:11px 14px; font-size:0.84rem; margin-bottom:16px; line-height:1.5; }
     .stress { color:var(--accent-strong); font-weight:800; text-decoration:underline; text-underline-offset:2px; }
     .controls { display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .tabs, .sorts { display:flex; gap:6px; flex-wrap:wrap; }
     .search { width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.94rem; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:14px; }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:15px; display:flex; flex-direction:column; gap:7px; }
-    .card.cat-proper { border-top:3px solid var(--ng); }
+    .card.tier-5 { border-top:3px solid #d97706; }
+    .card.tier-4 { border-top:3px solid var(--ng); }
+    .card.tier-3 { border-top:3px solid var(--border); }
     .head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .word { font-size:1.18rem; font-weight:800; color:var(--accent-strong); }
     .pos { font-size:0.74rem; color:var(--muted); font-style:italic; margin-left:5px; }
-    .cat-pill { font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--alt); color:var(--accent-strong); border:1px solid var(--border); white-space:nowrap; }
+    .badges-top { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+    .diff-pill { font-size:0.69rem; font-weight:800; padding:2px 7px; border-radius:999px; background:var(--ng); color:#161410; white-space:nowrap; }
+    .cat-pill { font-size:0.69rem; font-weight:700; padding:2px 7px; border-radius:999px; background:var(--alt); color:var(--accent-strong); border:1px solid var(--border); white-space:nowrap; }
     .say-row { display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--alt); padding:6px 10px; border-radius:8px; }
     .say { font-size:0.9rem; font-weight:600; letter-spacing:0.02em; }
     .spk { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:6px; padding:3px 8px; font-size:0.76rem; font-weight:600; cursor:pointer; }
@@ -44,7 +49,7 @@
 </head>
 <body>
   <header class="bar">
-    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 초등 2–3학년 단어장 &amp; 발음 독음</div>
+    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 상위 20% 고난도 단어장</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn" href="index.html">← 원문 리더</a>
       <a class="btn" href="characters.html">캐릭터 시트</a>
@@ -54,19 +59,24 @@
   </header>
 
   <main class="wrap">
-    <h1>Grade 2–3 Vocabulary &amp; Pronunciation Guide</h1>
+    <h1>Top 20% Vocabulary &amp; Pronunciation Guide</h1>
     <p class="sub" id="metaDesc"></p>
 
     <div class="tip">
-      <strong>대문자·소문자 강세 독음 읽는 법:</strong>
-      <strong>대문자</strong> 부분을 강하고 또렷하게 읽습니다.
-      예) <strong>Tutankhamun</strong> → <code>too-tahn-<span class="stress">KAH</span>-mun</code> ·
-      <strong>hieroglyphics</strong> → <code>hy-ruh-<span class="stress">GLIF</span>-iks</code> ·
-      <strong>Egyptologist</strong> → <code>ee-jip-<span class="stress">TAH</span>-luh-jist</code>
+      <strong>선정 기준 (상위 20%):</strong> 원문 전체 1,147개 고유 단어 중 미국 초등 2–3학년 체감 난이도(어휘 등급·이집트 전문성·발음 불규칙성·음절 복잡도) <strong>상위 20% (229개 표제어)</strong>만 엄선해 <strong>어려운 순</strong>으로 정렬했습니다.<br/>
+      <strong>강세 독음 읽는 법:</strong> <strong>대문자</strong> 음절을 강하게 읽습니다 — 예) <code>too-tahn-<span class="stress">KAH</span>-mun</code>, <code>hy-ruh-<span class="stress">GLIF</span>-iks</code>, <code>sar-<span class="stress">KAH</span>-fuh-gus</code>
     </div>
 
     <div class="controls">
-      <div class="tabs" id="catTabs"></div>
+      <div class="row">
+        <div class="tabs" id="catTabs"></div>
+        <div class="sorts" id="sortTabs">
+          <button class="btn active" data-sort="hard">어려운 순</button>
+          <button class="btn" data-sort="easy">쉬운 순</button>
+          <button class="btn" data-sort="abc">ABC 순</button>
+          <button class="btn" data-sort="freq">등장 빈도 순</button>
+        </div>
+      </div>
       <input class="search" id="q" placeholder="영어 단어, 발음 독음(KAH, GLIF), 한국어 뜻 검색..." />
     </div>
     <div class="grid" id="list"></div>
@@ -96,14 +106,15 @@
       g23: ALL.filter(e => e.cat === 'g23').length
     };
     document.getElementById('metaDesc').textContent =
-      `미국 초등 2–3학년 읽기 수준 기준으로 566개 원문 전체에서 엄선한 ${counts.all}개 핵심 어휘 (고유명사·발음주의 ${counts.proper} · 고대 이집트 핵심어 ${counts.egypt} · 초등 2–3학년 필수어휘 ${counts.g23})`;
+      `${PACK.meta?.criterion || ''} · 고유명사·발음주의 ${counts.proper} · 고대 이집트 핵심어 ${counts.egypt} · 초등 2–3학년 고난도 ${counts.g23}`;
 
     let activeCat = 'all';
+    let activeSort = 'hard';
     const tabDefs = [
       ['all', `전체 (${counts.all})`],
       ['proper', `고유명사·발음 주의 (${counts.proper})`],
       ['egypt', `고대 이집트 핵심어 (${counts.egypt})`],
-      ['g23', `초등 2–3학년 필수 어휘 (${counts.g23})`]
+      ['g23', `초등 2–3학년 고난도 (${counts.g23})`]
     ];
     document.getElementById('catTabs').innerHTML = tabDefs.map(([k, lbl]) =>
       `<button class="btn ${k === 'all' ? 'active' : ''}" data-cat="${k}">${lbl}</button>`
@@ -112,14 +123,13 @@
     function fmtSay(s) {
       return String(s || '').replace(/([A-Z]{2,})/g, '<span class="stress">$1</span>');
     }
-
     function catLabel(c) {
       return c === 'proper' ? '고유명사·발음주의' : c === 'egypt' ? '이집트 핵심어' : '초등 2–3학년';
     }
 
     function render() {
       const q = document.getElementById('q').value.trim().toLowerCase();
-      const list = ALL.filter(it => {
+      let list = ALL.filter(it => {
         if (activeCat !== 'all' && it.cat !== activeCat) return false;
         if (!q) return true;
         return it.word.toLowerCase().includes(q)
@@ -127,11 +137,19 @@
           || (it.ko || '').toLowerCase().includes(q)
           || (it.en || '').toLowerCase().includes(q);
       });
+      if (activeSort === 'hard') list.sort((a, b) => a.rank - b.rank);
+      else if (activeSort === 'easy') list.sort((a, b) => b.rank - a.rank);
+      else if (activeSort === 'abc') list.sort((a, b) => a.word.localeCompare(b.word));
+      else if (activeSort === 'freq') list.sort((a, b) => b.count - a.count || a.rank - b.rank);
+
       document.getElementById('list').innerHTML = list.map(it => `
-        <article class="card cat-${it.cat}">
+        <article class="card tier-${it.tier}">
           <div class="head">
             <div><span class="word">${it.word}</span><span class="pos">${it.pos}</span></div>
-            <span class="cat-pill">${catLabel(it.cat)}</span>
+            <div class="badges-top">
+              <span class="diff-pill">★${it.tier} · 상위 ${it.topPct}%</span>
+              <span class="cat-pill">${catLabel(it.cat)}</span>
+            </div>
           </div>
           <div class="say-row">
             <span class="say">${fmtSay(it.say)}</span>
@@ -162,6 +180,13 @@
       if (!b) return;
       activeCat = b.dataset.cat;
       document.querySelectorAll('#catTabs .btn').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    };
+    document.getElementById('sortTabs').onclick = e => {
+      const b = e.target.closest('[data-sort]');
+      if (!b) return;
+      activeSort = b.dataset.sort;
+      document.querySelectorAll('#sortTabs .btn').forEach(x => x.classList.toggle('active', x === b));
       render();
     };
     document.getElementById('q').oninput = render;

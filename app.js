@@ -411,11 +411,12 @@
       const entry = VOCAB[key];
       if (!entry) return;
       const catLabel = entry.cat === 'proper' ? '고유명사·발음주의' : entry.cat === 'egypt' ? '이집트 핵심어' : '초등 2–3학년';
+      const tierBadge = entry.tier ? `★${entry.tier} · 상위 ${entry.topPct}%` : '';
       const sayHtml = escapeHtml(entry.say || '').replace(/([A-Z]{2,})/g, '<span class="vp-stress">$1</span>');
       vocabPopover.innerHTML = `
         <div class="vp-head">
           <div><span class="vp-word">${escapeHtml(entry.word)}</span><span class="vp-pos">${escapeHtml(entry.pos)}</span></div>
-          <span class="vp-cat">${catLabel}</span>
+          <span class="vp-cat">${tierBadge ? `${tierBadge} · ` : ''}${catLabel}</span>
         </div>
         <div class="vp-say-row">
           <span class="vp-say">${sayHtml}</span>
