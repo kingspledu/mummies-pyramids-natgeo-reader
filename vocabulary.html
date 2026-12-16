@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>핵심 단어장 — Mummies and Pyramids</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f6f3ec; --surface:#fff; --alt:#f1ece0; --text:#1c1915; --muted:#665e52; --border:#e3dac8; --accent:#c8961e; --ng:#ffcc00; }
+    html[data-theme="sepia"] { --bg:#efe6d5; --surface:#f8f1e3; --alt:#e8dcc4; --text:#34291c; --muted:#72614b; --border:#d9c8aa; }
+    html[data-theme="night"] { --bg:#121210; --surface:#1b1a17; --alt:#24221d; --text:#ece7dc; --muted:#a29a8c; --border:#333029; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; }
+    .bar { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+    .ng { width:10px; height:16px; border:3px solid var(--ng); display:inline-block; }
+    .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .wrap { max-width:1040px; margin:0 auto; padding:24px 18px 60px; }
+    h1 { font-family:'Cormorant Garamond',serif; font-size:2rem; margin:0 0 12px; }
+    .search { width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:0.95rem; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .head { display:flex; justify-content:space-between; align-items:baseline; }
+    .word { font-size:1.1rem; font-weight:800; color:var(--accent); }
+    .pos { font-size:0.76rem; color:var(--muted); font-style:italic; }
+    .ipa { font-size:0.78rem; color:var(--muted); margin:2px 0 6px; }
+    .ko { font-weight:700; font-size:0.92rem; margin-bottom:4px; }
+    .en { font-size:0.8rem; color:var(--muted); margin-bottom:8px; }
+    .scenes { display:flex; gap:5px; flex-wrap:wrap; }
+    .sc { font-size:0.72rem; padding:2px 6px; border-radius:6px; background:var(--alt); color:var(--text); text-decoration:none; border:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 핵심 단어장</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="index.html">← 원문 리더</a>
+      <a class="btn" href="characters.html">캐릭터 시트</a>
+      <a class="btn" href="backgrounds.html">배경 시트</a>
+      <button class="btn" id="themeBtn">테마 전환</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Egyptology & Reading Glossary</h1>
+    <input class="search" id="q" placeholder="단어 또는 한국어 뜻 검색 (예: pyramid, natron, 미라, 사제)..." />
+    <div class="grid" id="list"></div>
+  </main>
+  <script src="data/vocab_data.js"></script>
+  <script>
+    const STORE_KEY = 'mp_natgeo_reader_v1';
+    const themes = ['paper', 'sepia', 'night'];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) {}
+    let curTheme = saved.theme || 'paper';
+    document.documentElement.setAttribute('data-theme', curTheme);
+    document.getElementById('themeBtn').onclick = () => {
+      curTheme = themes[(themes.indexOf(curTheme) + 1) % themes.length];
+      document.documentElement.setAttribute('data-theme', curTheme);
+      saved.theme = curTheme;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+    };
+    const items = Object.values(window.VOCAB_DATA || {}).sort((a,b) => a.word.localeCompare(b.word));
+    function render(filter = '') {
+      const s = filter.trim().toLowerCase();
+      const filtered = items.filter(it => !s || it.word.includes(s) || it.ko.toLowerCase().includes(s) || it.en.toLowerCase().includes(s));
+      document.getElementById('list').innerHTML = filtered.map(it => `
+        <article class="card">
+          <div class="head"><span class="word">${it.word}</span><span class="pos">${it.pos} · ${it.count}회</span></div>
+          <div class="ipa">${it.ipa}</div>
+          <div class="ko">${it.ko}</div>
+          <div class="en">${it.en}</div>
+          <div class="scenes">${it.scenes.slice(0, 6).map(n => `<a class="sc" href="index.html#scene=${n}">#${n}</a>`).join('')}</div>
+        </article>
+      `).join('');
+    }
+    document.getElementById('q').oninput = e => render(e.target.value);
+    render();
+  </script>
+</body>
+</html>

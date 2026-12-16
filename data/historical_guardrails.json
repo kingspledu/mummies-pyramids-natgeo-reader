@@ -1,0 +1,14 @@
+{
+  "style_mandate": "National Geographic documentary photography, photorealistic full-frame DSLR, authentic historical materials, natural lighting. NO illustration, NO cartoon, NO anime, NO 3D CGI render, NO movie poster text, NO watermarks.",
+  "aspect_and_crop_rule": "16:9 canvas with 2x2 grid in left 86% and pure white (#FFFFFF) right 14% watermark margin. Every panel MUST compose its primary subject safely inside the central 1:1 square safe zone so center-square 1:1 cropping preserves 100% of the subject.",
+  "historical_rules": [
+    "Old Kingdom (Giza pyramids, Saqqara Step Pyramid, Khufu, Imhotep, c. 2650-2500 BCE) MUST NOT be mixed with New Kingdom (Valley of the Kings rock-cut tombs, Tutankhamun, c. 1323 BCE).",
+    "NO built pyramids in the Valley of the Kings.",
+    "NO camels in Old/Middle/New Kingdom ancient Egypt (use donkeys, oxen, reed/wooden Nile boats).",
+    "Ancient Giza pyramids when newly built MUST have smooth gleaming white Tura limestone casing and a gilded pyramidion, NOT weathered stepped stones.",
+    "Pyramid builders MUST be depicted as organized skilled workers and seasonal farmers, NOT whipped slaves.",
+    "Ancient Egyptian clothing: white pleated linen kilt (shendyt), linen dress (kalasiris), barefoot or papyrus/leather sandals, kohl eyeliner, usekh beaded collars. NO Greco-Roman togas, NO medieval armor.",
+    "Hieroglyphs MUST look like authentic carved/painted Egyptian pictographs; NEVER write garbled English/Latin letters on ancient walls or papyrus.",
+    "1922 Howard Carter excavation scenes MUST use 1920s khaki field suits, candles/oil lamps, wooden crates, glass-plate cameras; NEVER modern flashlights, smartphones, or modern safety helmets."
+  ]
+}

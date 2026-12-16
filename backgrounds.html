@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>배경 일관성 시트 — Mummies and Pyramids (8대 NatGeo 로케이션)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f6f3ec; --surface:#fff; --alt:#f1ece0; --text:#1c1915; --muted:#665e52; --border:#e3dac8; --accent:#c8961e; --ng:#ffcc00; }
+    html[data-theme="sepia"] { --bg:#efe6d5; --surface:#f8f1e3; --alt:#e8dcc4; --text:#34291c; --muted:#72614b; --border:#d9c8aa; }
+    html[data-theme="night"] { --bg:#121210; --surface:#1b1a17; --alt:#24221d; --text:#ece7dc; --muted:#a29a8c; --border:#333029; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; }
+    .bar { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+    .ng { width:10px; height:16px; border:3px solid var(--ng); display:inline-block; }
+    .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .wrap { max-width:1240px; margin:0 auto; padding:24px 18px 60px; }
+    h1 { font-family:'Cormorant Garamond',serif; font-size:2.1rem; margin:0 0 6px; }
+    .sub { color:var(--muted); margin:0 0 22px; font-size:0.92rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(520px, 1fr)); gap:20px; }
+    @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; cursor:zoom-in; }
+    .card-body { padding:16px; }
+    .card-body h2 { margin:0 0 4px; font-size:1.15rem; }
+    .ko { font-size:0.86rem; color:var(--accent); font-weight:700; margin-bottom:8px; }
+    .desc { font-size:0.86rem; color:var(--muted); line-height:1.5; margin-bottom:10px; }
+    .tok { font-size:0.76rem; background:var(--alt); padding:8px 10px; border-radius:8px; color:var(--muted); line-height:1.45; }
+    .lb { position:fixed; inset:0; background:rgba(0,0,0,0.88); display:none; align-items:center; justify-content:center; z-index:900; padding:20px; cursor:zoom-out; }
+    .lb.open { display:flex; }
+    .lb img { max-width:96vw; max-height:92vh; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 배경 일관성 시트</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="index.html">← 원문 리더</a>
+      <a class="btn" href="characters.html">캐릭터 시트</a>
+      <a class="btn" href="vocabulary.html">단어장</a>
+      <button class="btn" id="themeBtn">테마 전환</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Location Consistency Bible (8대 고대 이집트 로케이션 4뷰)</h1>
+    <p class="sub">고왕국(사카라·기자)과 신왕국(왕가의 계곡·KV62)을 엄격히 구분한 National Geographic 다큐멘터리 로케이션 기준 시트입니다.</p>
+    <div class="grid" id="bgGrid"></div>
+  </main>
+
+  <div class="lb" id="lightbox"><img id="lbImg" alt="확대 보기" /></div>
+
+  <script src="data/backgrounds_data.js"></script>
+  <script>
+    const STORE_KEY = 'mp_natgeo_reader_v1';
+    const themes = ['paper', 'sepia', 'night'];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) {}
+    let curTheme = saved.theme || 'paper';
+    document.documentElement.setAttribute('data-theme', curTheme);
+    document.getElementById('themeBtn').onclick = () => {
+      curTheme = themes[(themes.indexOf(curTheme) + 1) % themes.length];
+      document.documentElement.setAttribute('data-theme', curTheme);
+      saved.theme = curTheme;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+    };
+
+    const D = window.BACKGROUNDS_DATA;
+    document.getElementById('bgGrid').innerHTML = D.locations.map(loc => `
+      <article class="card">
+        <img src="${loc.sheet}" alt="${loc.name}" onclick="openLb('${loc.sheet}')" loading="lazy" />
+        <div class="card-body">
+          <h2>${loc.name}</h2>
+          <div class="ko">${loc.koName}</div>
+          <div class="desc">${loc.description}</div>
+          <div class="tok">${loc.token}</div>
+          <button class="btn" style="margin-top:8px;" onclick="copyTok(this, ${JSON.stringify(loc.token).replace(/"/g, '&quot;')})">배경 영문 토큰 복사</button>
+        </div>
+      </article>
+    `).join('');
+
+    window.openLb = src => { document.getElementById('lbImg').src = src; document.getElementById('lightbox').classList.add('open'); };
+    document.getElementById('lightbox').onclick = () => document.getElementById('lightbox').classList.remove('open');
+    window.copyTok = (btn, txt) => {
+      navigator.clipboard?.writeText(txt).then(() => { const old = btn.textContent; btn.textContent = '복사 완료!'; setTimeout(() => btn.textContent = old, 1400); });
+    };
+  </script>
+</body>
+</html>

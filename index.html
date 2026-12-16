@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mummies and Pyramids — National Geographic 1:1 Illustrated Reader (566 Scenes)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Floating Fullscreen Menu Toggle (visible only in fullscreen) -->
+  <button class="fs-menu-fab hidden" id="btnFsMenu" title="메뉴 펼치기 / 접기" aria-label="전체화면 메뉴 토글">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+    <span id="fsMenuLabel">메뉴</span>
+  </button>
+
+  <!-- Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="btnToc" title="목차 (Table of Contents)" aria-label="목차 열기">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="16" y2="12" />
+          <line x1="3" y1="18" x2="19" y2="18" />
+        </svg>
+        <span class="btn-label">목차</span>
+      </button>
+      <button class="icon-btn" id="btnSearch" title="원문 검색 (Search)" aria-label="원문 검색 열기">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="20" y1="20" x2="16.2" y2="16.2" />
+        </svg>
+        <span class="btn-label">검색</span>
+      </button>
+      <a class="icon-btn" href="characters.html" title="캐릭터 일관성 시트 (10인 실사)" style="text-decoration:none;">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span class="btn-label">캐릭터</span>
+      </a>
+      <a class="icon-btn" href="backgrounds.html" title="배경 일관성 시트 (8대 로케이션)" style="text-decoration:none;">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <polyline points="21 15 16 10 5 21" />
+        </svg>
+        <span class="btn-label">배경</span>
+      </a>
+      <a class="icon-btn" href="vocabulary.html" title="고대 이집트 핵심 단어장" style="text-decoration:none;">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span class="btn-label">단어장</span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="book-brand" id="bookBrand" title="첫 섹션으로 이동">
+        <span class="natgeo-bar" aria-hidden="true"></span>
+        <span class="brand-title">Mummies and Pyramids</span>
+        <span class="brand-range" id="brandProgress">566 Scenes · 1:1 NatGeo</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="mode-switch" role="group" aria-label="읽기 모드">
+        <button class="mode-btn active" id="modePage" data-mode="page" title="섹션별 보기">페이지</button>
+        <button class="mode-btn" id="modeSpread" data-mode="spread" title="가로모드 (좌: 1:1 삽화 / 우: 1문장 원문)">가로모드</button>
+        <button class="mode-btn" id="modeScroll" data-mode="scroll" title="전체 연속 스크롤 보기">스크롤</button>
+      </div>
+
+      <button class="icon-btn" id="btnFullscreen" title="전체화면 가로모드 전환" aria-label="전체화면 모드 토글">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+        <span class="btn-label" id="fullscreenLabel">전체화면</span>
+      </button>
+
+      <button class="icon-btn active" id="btnIllust" title="장면 삽화 표시 토글" aria-label="삽화 표시 토글">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <polyline points="21 15 16 10 5 21" />
+        </svg>
+        <span class="btn-label">삽화</span>
+      </button>
+
+      <button class="icon-btn active" id="btnVocab" title="본문 단어 밑줄·클릭 뜻풀이 토글" aria-label="단어 도움 토글">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        <span class="btn-label">단어 도움</span>
+      </button>
+
+      <button class="icon-btn" id="btnSettings" title="글꼴 및 테마 설정" aria-label="설정 열기">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7V4h16v3" />
+          <path d="M9 20h6" />
+          <path d="M12 4v16" />
+        </svg>
+        <span class="btn-label">보기 설정</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sidebar Drawer (TOC & Bookmarks) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="tocDrawer" aria-label="목차 및 북마크">
+    <div class="drawer-header">
+      <div class="drawer-tabs">
+        <button class="drawer-tab active" data-tab="toc" id="tabToc">목차 <span class="count-pill" id="tocCount">13</span></button>
+        <button class="drawer-tab" data-tab="bookmarks" id="tabBookmarks">북마크 <span class="count-pill" id="bookmarkCount">0</span></button>
+      </div>
+      <button class="icon-btn close-btn" id="closeToc" aria-label="닫기">&times;</button>
+    </div>
+    <div class="drawer-filter" id="tocFilterWrap">
+      <input type="text" id="tocFilter" placeholder="챕터 제목 필터..." autocomplete="off" />
+    </div>
+    <div class="drawer-body" id="tocList"></div>
+    <div class="drawer-body hidden" id="bookmarkList"></div>
+    <div class="drawer-footer">
+      <div class="meta-note">
+        원문 13개 섹션 · 566문장 1:1 NatGeo 실사 다큐멘터리 리더
+      </div>
+    </div>
+  </aside>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="searchModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="원문 검색">
+      <div class="modal-header">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input type="text" id="searchInput" placeholder="영어 원문 검색 (예: Nile, Khufu, mummies, Tutankhamun, Carter)..." autocomplete="off" />
+          <button class="clear-search hidden" id="clearSearch" aria-label="검색어 지우기">&times;</button>
+        </div>
+        <button class="icon-btn close-btn" id="closeSearch" aria-label="검색 닫기">&times;</button>
+      </div>
+      <div class="search-meta" id="searchMeta">검색어를 입력하면 566개 원문 전체에서 즉시 찾습니다.</div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Settings Popover -->
+  <div class="settings-popover hidden" id="settingsPopover" role="dialog" aria-label="보기 설정">
+    <div class="setting-group">
+      <label class="setting-label">배경 테마</label>
+      <div class="theme-pills">
+        <button class="theme-pill" data-theme-val="paper">
+          <span class="swatch swatch-paper"></span>페이퍼
+        </button>
+        <button class="theme-pill" data-theme-val="sepia">
+          <span class="swatch swatch-sepia"></span>세피아
+        </button>
+        <button class="theme-pill" data-theme-val="night">
+          <span class="swatch swatch-night"></span>다크
+        </button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">글자 크기 <span id="fontSizeVal">18pt</span></label>
+      <div class="stepper">
+        <button id="fontDec" aria-label="글자 작게">A-</button>
+        <input type="range" id="fontRange" min="12" max="70" step="1" value="18" />
+        <button id="fontInc" aria-label="글자 크게">A+</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">줄 간격 <span id="lineHeightVal">1.65</span></label>
+      <div class="stepper">
+        <button id="lhDec" aria-label="줄 간격 좁게">-</button>
+        <input type="range" id="lhRange" min="1.35" max="2.1" step="0.05" value="1.65" />
+        <button id="lhInc" aria-label="줄 간격 넓게">+</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label">단어카드 크기 <span id="vocabScaleVal">1.0×</span></label>
+      <div class="stepper">
+        <button id="vsDec" aria-label="단어카드 작게">-</button>
+        <input type="range" id="vsRange" min="0.8" max="8.0" step="0.2" value="1.0" />
+        <button id="vsInc" aria-label="단어카드 크게">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Reader Workspace -->
+  <main class="reader-main" id="readerMain">
+    <!-- Section / Page View -->
+    <section class="page-stage" id="pageStage">
+      <div class="book-spread" id="bookSpread">
+        <article class="book-sheet" id="bookSheet" aria-live="polite">
+          <div class="sheet-toolbar">
+            <div class="sheet-meta-left">
+              <span class="page-badge" id="pageBadge">Section 1 / 13</span>
+              <span class="scene-range-badge" id="sceneRangeBadge">Scenes 1–8</span>
+            </div>
+            <div class="sheet-meta-right">
+              <button class="mini-btn" id="btnBookmark" title="이 섹션 북마크">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                </svg>
+              </button>
+              <button class="mini-btn" id="btnCopy" title="이 섹션 원문 복사">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="verse-container" id="verseContainer"></div>
+
+          <footer class="sheet-folio" id="sheetFolio">1</footer>
+        </article>
+      </div>
+
+      <!-- Section Navigation Bar -->
+      <nav class="page-nav" aria-label="섹션 이동">
+        <button class="nav-btn" id="btnPrev" aria-label="이전 섹션">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          <span>이전</span>
+        </button>
+
+        <div class="page-jumper">
+          <input type="number" id="pageInput" min="1" max="13" value="1" aria-label="섹션 번호 입력" />
+          <span class="page-total">/ 13</span>
+          <input type="range" id="pageSlider" min="1" max="13" value="1" aria-label="섹션 슬라이더" />
+        </div>
+
+        <button class="nav-btn" id="btnNext" aria-label="다음 섹션">
+          <span>다음</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Landscape Picture-Book Spread View (1 Sentence = 1 Spread, 1:1 Square Optimized) -->
+    <section class="spread-stage hidden" id="spreadStage" aria-label="가로모드 그림책 보기">
+      <div class="spread-shell">
+        <button class="spread-arrow spread-arrow-left" id="spreadPrev" aria-label="이전 문장" title="이전 문장 (←)">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div class="spread-book" id="spreadBook">
+          <div class="spread-left">
+            <div class="spread-img-frame" id="spreadImgFrame">
+              <img id="spreadImg" alt="1:1 National Geographic 장면 삽화" />
+              <div class="spread-img-placeholder hidden" id="spreadImgPlaceholder">
+                <div class="placeholder-badge">1:1 NatGeo Scene</div>
+                <p id="placeholderText">삽화 생성 대기 중…</p>
+              </div>
+              <button class="zoom-reset-badge hidden" id="btnZoomReset" title="확대 초기화 (1×)">1.0× ↺</button>
+            </div>
+            <div class="spread-left-meta">
+              <span class="spread-section-name" id="spreadSection"></span>
+              <span class="spread-scene-counter" id="spreadCounter">Scene 1 / 566</span>
+            </div>
+          </div>
+
+          <div class="spread-spine" aria-hidden="true"></div>
+
+          <div class="spread-right">
+            <div class="spread-right-head">
+              <span class="page-badge" id="spreadPageBadge">Sentence #1</span>
+              <div class="sheet-meta-right">
+                <button class="mini-btn" id="spreadBookmark" title="이 문장 북마크">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                  </svg>
+                </button>
+                <button class="mini-btn" id="spreadCopy" title="이 문장 원문 복사">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="spread-verse-wrap" id="spreadVerseWrap">
+              <div class="verse-container spread-verse" id="spreadVerse"></div>
+            </div>
+
+            <div class="spread-right-foot">
+              <span class="spread-foot-hint">밑줄 단어를 클릭하면 뜻과 발음이 표시됩니다 · 좌측 삽화 핀치줌(1×~4×)</span>
+              <div class="spread-folio" id="spreadFolio">1</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="spread-arrow spread-arrow-right" id="spreadNext" aria-label="다음 문장" title="다음 문장 (→ / Space)">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="spread-nav" aria-label="문장 이동">
+        <div class="spread-nav-left">
+          <span class="spread-hint">← / → 또는 Space로 넘기기</span>
+        </div>
+        <div class="page-jumper">
+          <span class="page-total">Scene</span>
+          <input type="number" id="spreadInput" min="1" max="566" value="1" aria-label="장면 번호 입력" />
+          <span class="page-total">/ 566</span>
+          <input type="range" id="spreadSlider" min="1" max="566" value="1" aria-label="장면 슬라이더" />
+        </div>
+      </nav>
+    </section>
+
+    <!-- Continuous Scroll View -->
+    <section class="scroll-stage hidden" id="scrollStage" aria-label="연속 스크롤 읽기"></section>
+  </main>
+
+  <!-- Floating Click-Only Word Definition Tooltip (0.8x - 8.0x) -->
+  <div class="vocab-popover hidden" id="vocabPopover" role="dialog" aria-label="단어 뜻풀이"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/book_data.js"></script>
+  <script src="data/scenes_data.js"></script>
+  <script src="data/illustrations_manifest.js"></script>
+  <script src="data/vocab_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

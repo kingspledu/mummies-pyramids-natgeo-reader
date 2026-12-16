@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>캐릭터 일관성 시트 — Mummies and Pyramids (NatGeo 10인 실사)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f6f3ec; --surface:#fff; --alt:#f1ece0; --text:#1c1915; --muted:#665e52; --border:#e3dac8; --accent:#c8961e; --ng:#ffcc00; }
+    html[data-theme="sepia"] { --bg:#efe6d5; --surface:#f8f1e3; --alt:#e8dcc4; --text:#34291c; --muted:#72614b; --border:#d9c8aa; }
+    html[data-theme="night"] { --bg:#121210; --surface:#1b1a17; --alt:#24221d; --text:#ece7dc; --muted:#a29a8c; --border:#333029; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; }
+    .bar { position:sticky; top:0; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 20px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+    .ng { width:10px; height:16px; border:3px solid var(--ng); display:inline-block; }
+    .btn { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); text-decoration:none; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .btn.active { background:var(--accent); color:#14120e; border-color:var(--accent); }
+    .wrap { max-width:1240px; margin:0 auto; padding:24px 18px 60px; }
+    .hero h1 { font-family:'Cormorant Garamond',serif; font-size:2.1rem; margin:0 0 6px; }
+    .hero p { margin:0 0 18px; color:var(--muted); font-size:0.92rem; }
+    .tabs, .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(460px, 1fr)); gap:18px; }
+    @media (max-width:600px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+    .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; cursor:zoom-in; background:#d6d6d6; }
+    .card-body { padding:16px; }
+    .card-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:6px; }
+    .card-head h2 { margin:0; font-size:1.15rem; }
+    .pill { font-size:0.74rem; font-weight:700; background:var(--alt); padding:3px 8px; border-radius:999px; color:var(--accent); }
+    .meta { font-size:0.84rem; color:var(--muted); margin:6px 0; line-height:1.5; }
+    .badges { display:flex; gap:5px; flex-wrap:wrap; margin:10px 0; }
+    .badge { font-size:0.74rem; padding:3px 7px; border-radius:6px; background:var(--alt); color:var(--text); text-decoration:none; border:1px solid var(--border); }
+    .badge:hover { border-color:var(--accent); }
+    .prompt-box { font-size:0.76rem; background:var(--alt); padding:8px 10px; border-radius:8px; color:var(--muted); margin-top:8px; line-height:1.45; }
+    .height-sheet-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:20px; }
+    .height-sheet-card img { width:100%; border-radius:10px; cursor:zoom-in; display:block; }
+    .bars { margin-top:18px; display:flex; flex-direction:column; gap:8px; }
+    .bar-row { display:grid; grid-template-columns:170px 1fr 56px; align-items:center; gap:10px; font-size:0.84rem; }
+    .bar-track { height:14px; background:var(--alt); border-radius:999px; overflow:hidden; }
+    .bar-fill { height:100%; background:linear-gradient(90deg, var(--ng), var(--accent)); border-radius:999px; }
+    .lb { position:fixed; inset:0; background:rgba(0,0,0,0.88); display:none; align-items:center; justify-content:center; z-index:900; padding:20px; cursor:zoom-out; }
+    .lb.open { display:flex; }
+    .lb img { max-width:96vw; max-height:92vh; border-radius:10px; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="ng"></span> Mummies and Pyramids · 캐릭터 일관성 시트</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="index.html">← 원문 리더</a>
+      <a class="btn" href="backgrounds.html">배경 시트</a>
+      <a class="btn" href="vocabulary.html">단어장</a>
+      <button class="btn" id="themeBtn">테마 전환</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Character Consistency Bible (10인 NatGeo 실사)</h1>
+      <p id="eraDesc"></p>
+    </div>
+
+    <div class="tabs">
+      <button class="btn active" id="tabIndiv">인물별 단독 시트 (10)</button>
+      <button class="btn" id="tabHeight">전체 키 비교 라인업 (1)</button>
+    </div>
+
+    <div id="viewIndiv">
+      <div class="filters" id="filterBar">
+        <button class="btn active" data-g="all">전체 (10)</button>
+        <button class="btn" data-g="guides">현대 안내자 (2)</button>
+        <button class="btn" data-g="historical">실존 역사 인물 (5)</button>
+        <button class="btn" data-g="ancient">고대 이집트인 유형 (3)</button>
+      </div>
+      <div class="grid" id="charGrid"></div>
+    </div>
+
+    <div id="viewHeight" class="hidden"></div>
+  </main>
+
+  <div class="lb" id="lightbox"><img id="lbImg" alt="확대 보기" /></div>
+
+  <script src="data/characters_data.js"></script>
+  <script>
+    const STORE_KEY = 'mp_natgeo_reader_v1';
+    const themes = ['paper', 'sepia', 'night'];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) {}
+    let curTheme = saved.theme || 'paper';
+    document.documentElement.setAttribute('data-theme', curTheme);
+    document.getElementById('themeBtn').onclick = () => {
+      curTheme = themes[(themes.indexOf(curTheme) + 1) % themes.length];
+      document.documentElement.setAttribute('data-theme', curTheme);
+      saved.theme = curTheme;
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (_) {}
+    };
+
+    const D = window.CHARACTERS_DATA;
+    document.getElementById('eraDesc').textContent = `${D.era} · ${D.style}`;
+
+    let activeGroup = 'all';
+    function renderChars() {
+      const list = D.characters.filter(c => activeGroup === 'all' || c.group === activeGroup);
+      document.getElementById('charGrid').innerHTML = list.map(c => `
+        <article class="card">
+          <img src="${c.sheet}" alt="${c.name}" onclick="openLb('${c.sheet}')" loading="lazy" />
+          <div class="card-body">
+            <div class="card-head">
+              <h2>${c.name}</h2>
+              <span class="pill">${c.groupLabel} · ${c.heightCm}cm</span>
+            </div>
+            <div class="meta"><strong>${c.role}</strong> — ${c.evidence}</div>
+            <div class="meta">${c.visual}</div>
+            <div class="badges">
+              ${c.scenes.map(n => `<a class="badge" href="index.html#scene=${n}">Scene #${n}</a>`).join('')}
+            </div>
+            <div class="prompt-box">${c.prompt}</div>
+            <button class="btn" style="margin-top:8px;" onclick="copyPrompt(this, ${JSON.stringify(c.prompt).replace(/"/g, '&quot;')})">영문 일관성 토큰 복사</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderHeight() {
+      const sorted = [...D.characters].sort((a,b) => b.heightCm - a.heightCm);
+      const maxH = 185;
+      document.getElementById('viewHeight').innerHTML = D.heightSheets.map(h => `
+        <div class="height-sheet-card">
+          <h2 style="margin:0 0 8px;">${h.title}</h2>
+          <p style="margin:0 0 12px;color:var(--muted);font-size:0.86rem;">${h.lineup}</p>
+          <img src="${h.path}" alt="${h.title}" onclick="openLb('${h.path}')" />
+          <div class="bars">
+            ${sorted.map(c => `
+              <div class="bar-row">
+                <strong>${c.name}</strong>
+                <div class="bar-track"><div class="bar-fill" style="width:${(c.heightCm/maxH*100).toFixed(1)}%"></div></div>
+                <span>${c.heightCm} cm</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('filterBar').onclick = e => {
+      const b = e.target.closest('[data-g]');
+      if (!b) return;
+      activeGroup = b.dataset.g;
+      document.querySelectorAll('#filterBar .btn').forEach(x => x.classList.toggle('active', x === b));
+      renderChars();
+    };
+    document.getElementById('tabIndiv').onclick = () => {
+      document.getElementById('tabIndiv').classList.add('active');
+      document.getElementById('tabHeight').classList.remove('active');
+      document.getElementById('viewIndiv').classList.remove('hidden');
+      document.getElementById('viewHeight').classList.add('hidden');
+    };
+    document.getElementById('tabHeight').onclick = () => {
+      document.getElementById('tabHeight').classList.add('active');
+      document.getElementById('tabIndiv').classList.remove('active');
+      document.getElementById('viewHeight').classList.remove('hidden');
+      document.getElementById('viewIndiv').classList.add('hidden');
+    };
+
+    window.openLb = src => { document.getElementById('lbImg').src = src; document.getElementById('lightbox').classList.add('open'); };
+    document.getElementById('lightbox').onclick = () => document.getElementById('lightbox').classList.remove('open');
+    window.copyPrompt = (btn, txt) => {
+      navigator.clipboard?.writeText(txt).then(() => { const old = btn.textContent; btn.textContent = '복사 완료!'; setTimeout(() => btn.textContent = old, 1400); });
+    };
+
+    renderChars();
+    renderHeight();
+  </script>
+</body>
+</html>

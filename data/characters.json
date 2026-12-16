@@ -1,0 +1,234 @@
+{
+  "era": "Ancient Egypt (c. 3100–1323 BCE) · 1922 Valley of the Kings · Modern Documentary",
+  "style": "National Geographic documentary photography, photorealistic full-frame DSLR, natural lighting, authentic historical materials",
+  "heightSheets": [
+    {
+      "id": "height_all_overview",
+      "title": "전체 10인 통합 키 비교 라인업 (좌→우 내림차순)",
+      "path": "characters/height_sheets/height_all_overview.png",
+      "lineup": "Howard Carter (178cm) → Embalmer Priest (174cm) → Khufu (173cm) → Menes (172cm) → Egyptian Farmer (171cm) → Imhotep (170cm) → Scribe (168cm) → Tutankhamun (167cm) → Jack (134cm) → Annie (125cm)"
+    }
+  ],
+  "heightsCm": {
+    "howard_carter": 178,
+    "embalmer_priest": 174,
+    "khufu": 173,
+    "menes": 172,
+    "egyptian_farmer": 171,
+    "imhotep": 170,
+    "scribe": 168,
+    "tutankhamun": 167,
+    "jack": 134,
+    "annie": 125
+  },
+  "characters": [
+    {
+      "id": "jack",
+      "name": "Jack",
+      "role": "현대 안내자 · 화자 (9세)",
+      "group": "guides",
+      "groupLabel": "현대 안내자",
+      "heightCm": 134,
+      "sheet": "characters/sheets_individual/jack.png",
+      "scenes": [
+        1,
+        20,
+        24,
+        45,
+        50,
+        79,
+        129,
+        139,
+        514
+      ],
+      "evidence": "Fact Tracker 안내자이자 기록자. 노트에 고대 이집트 사실들을 꼼꼼히 적으며 설명함.",
+      "visual": "9세 소년(134cm), 단정한 밝은 갈색 짧은 머리, 둥근 금속 안경, 연하늘색 면 셔츠 위 카키 탐험 조끼, 카키 반바지, 캔버스 배낭과 수첩, 운동화.",
+      "prompt": "9-year-old boy (134cm) with neat short light-brown hair, thin round wire-rimmed glasses, earnest curious expression, wearing a light blue cotton button-up shirt under a khaki field vest, khaki shorts, worn canvas backpack, and neutral sneakers"
+    },
+    {
+      "id": "annie",
+      "name": "Annie",
+      "role": "현대 안내자 · 화자 (7세)",
+      "group": "guides",
+      "groupLabel": "현대 안내자",
+      "heightCm": 125,
+      "sheet": "characters/sheets_individual/annie.png",
+      "scenes": [
+        1,
+        25,
+        44,
+        49,
+        68,
+        88,
+        113,
+        134,
+        514
+      ],
+      "evidence": "Jack의 여동생이자 공동 안내자. 호기심 많고 활발하게 질문과 흥미로운 사실을 전함.",
+      "visual": "7세 소녀(125cm), 어깨 길이의 밝은 갈색 머리, 밝은 헤이즐 눈, 따뜻한 테라코타 면 티셔츠, 카키 반바지, 가벼운 운동화.",
+      "prompt": "7-year-old girl (125cm) with shoulder-length light-brown hair, bright curious hazel eyes, warm smile, wearing a soft terracotta cotton t-shirt, khaki shorts, and comfortable sneakers"
+    },
+    {
+      "id": "howard_carter",
+      "name": "Howard Carter",
+      "role": "영국 이집트학자 (1922년 투탕카멘 발굴)",
+      "group": "historical",
+      "groupLabel": "실존 역사 인물",
+      "heightCm": 178,
+      "sheet": "characters/sheets_individual/howard_carter.png",
+      "scenes": [
+        483,
+        486,
+        488,
+        492,
+        493,
+        495,
+        496,
+        497
+      ],
+      "evidence": "1922년 11월 왕가의 계곡에서 투탕카멘 무덤(KV62)을 발굴한 영국 고고학자.",
+      "visual": "48세 영국 고고학자(178cm), 짧은 갈색 머리, 단정한 콧수염, 1920년대 카키 리넨 필드 재킷, 넥타이와 셔츠, 카키 바지, 가죽 부츠.",
+      "prompt": "48-year-old British archaeologist Howard Carter (178cm) in 1922, short receding brown hair, neat mustache, weathered focused face, wearing a 1920s khaki linen safari field jacket over a collared shirt and tie, khaki trousers, and dusty brown leather field boots"
+    },
+    {
+      "id": "menes",
+      "name": "King Menes (Narmer)",
+      "role": "초대 통일 파라오 (기원전 약 3100년)",
+      "group": "historical",
+      "groupLabel": "실존 역사 인물",
+      "heightCm": 172,
+      "sheet": "characters/sheets_individual/menes.png",
+      "scenes": [
+        87,
+        89,
+        93
+      ],
+      "evidence": "상·하 이집트를 최초로 통일하고 이중관(Pschent)을 쓴 초대 파라오.",
+      "visual": "고대 이집트 파라오(172cm), 구릿빛 피부, 흰색·붉은색 이중관(Pschent), 의례용 가짜 턱수염, 넓은 보석 목걸이(usekh), 주름 잡힌 흰색 린넨 킬트(shendyt), 가죽 샌들.",
+      "prompt": "Ancient Egyptian Pharaoh Menes (172cm, c. 3100 BCE), warm bronze-brown Egyptian skin, regal stern face with ceremonial false beard, wearing the tall white-and-red Double Crown (Pschent), broad beaded gold-and-carnelian usekh collar, pleated white linen shendyt kilt with gold belt, and leather sandals"
+    },
+    {
+      "id": "imhotep",
+      "name": "Imhotep",
+      "role": "고왕국 재상 · 계단 피라미드 건축가",
+      "group": "historical",
+      "groupLabel": "실존 역사 인물",
+      "heightCm": 170,
+      "sheet": "characters/sheets_individual/imhotep.png",
+      "scenes": [
+        358,
+        359,
+        361,
+        364,
+        367,
+        372,
+        373,
+        374
+      ],
+      "evidence": "기원전 약 2650년 조세르 왕을 위해 사카라 계단 피라미드를 설계한 최초의 건축가이자 사제.",
+      "visual": "고왕국 수석 건축가·사제(170cm), 삭발한 머리, 지적인 검은 눈, 흰색 긴 주름 린넨 치마와 어깨 사제 띠, 손에 말린 파피루스 설계도.",
+      "prompt": "Ancient Egyptian royal architect and vizier Imhotep (170cm, c. 2650 BCE), shaven head, warm bronze Egyptian skin, calm intelligent dark eyes, wearing a long pleated white linen robe and ceremonial priest sash, barefoot or papyrus sandals, holding a rolled papyrus scroll"
+    },
+    {
+      "id": "khufu",
+      "name": "Pharaoh Khufu",
+      "role": "고왕국 4왕조 파라오 · 기자 대피라미드 건립",
+      "group": "historical",
+      "groupLabel": "실존 역사 인물",
+      "heightCm": 173,
+      "sheet": "characters/sheets_individual/khufu.png",
+      "scenes": [
+        388,
+        391,
+        393,
+        410
+      ],
+      "evidence": "기자 고원에 인류 역사상 가장 거대한 대피라미드를 세운 고왕국 파라오.",
+      "visual": "30대 고왕국 파라오(173cm), 금색·청색 줄무늬 네메스(nemes) 두건과 우라에우스 코브라 장식, 금·라피스라줄리 목걸이, 흰색 주름 린넨 킬트.",
+      "prompt": "Old Kingdom Pharaoh Khufu (173cm, c. 2560 BCE), Egyptian man in his 30s with bronze skin and commanding gaze, wearing a gold-and-lapis striped nemes headcloth with gold uraeus cobra, broad beaded usekh collar, pleated white linen royal kilt, gold armlets, and woven sandals"
+    },
+    {
+      "id": "tutankhamun",
+      "name": "King Tutankhamun",
+      "role": "신왕국 18왕조 소년 파라오 (기원전 약 1323년)",
+      "group": "historical",
+      "groupLabel": "실존 역사 인물",
+      "heightCm": 167,
+      "sheet": "characters/sheets_individual/tutankhamun.png",
+      "scenes": [
+        21,
+        477,
+        478,
+        481,
+        483,
+        503,
+        504,
+        507,
+        508,
+        514
+      ],
+      "evidence": "9세에 즉위해 18~19세에 요절한 신왕국 파라오. 왕가의 계곡 KV62 무덤에서 황금 유물과 함께 발견됨.",
+      "visual": "18세 소년 파라오(167cm), 날씬한 체형, 구릿빛 피부, 검은 콜(kohl) 아이라인, 네메스 왕실 두건, 화려한 금·라피스라줄리 목걸이, 고운 주름 흰색 린넨 왕복과 금장 샌들.",
+      "prompt": "18-year-old New Kingdom Pharaoh Tutankhamun (167cm, c. 1323 BCE), slender royal Egyptian youth with warm bronze skin and kohl-lined almond eyes, wearing a gold-and-blue nemes headcloth with uraeus, ornate gold-and-lapis usekh collar, fine pleated white linen royal tunic and kilt, and gilded leather sandals"
+    },
+    {
+      "id": "scribe",
+      "name": "Ancient Egyptian Scribe",
+      "role": "고대 이집트 서기관 (상형문자 기록자)",
+      "group": "ancient",
+      "groupLabel": "고대 이집트인 유형",
+      "heightCm": 168,
+      "sheet": "characters/sheets_individual/scribe.png",
+      "scenes": [
+        156,
+        162,
+        163,
+        164,
+        165
+      ],
+      "evidence": "상형문자와 파피루스를 다루는 전문 지식인 계층.",
+      "visual": "20대 이집트 남성(168cm), 검은 단발 땋은 가발, 콜 아이라인, 무릎 길이 흰색 린넨 킬트, 나무 서기관 팔레트와 갈대 붓, 파피루스 두루마리.",
+      "prompt": "Ancient Egyptian scribe (168cm), Egyptian man in his 20s with warm bronze skin, short black braided Egyptian wig, subtle kohl eyeliner, wearing a clean knee-length white linen wrap kilt, bare chest, leather sandals, holding a wooden scribe palette and reed brush"
+    },
+    {
+      "id": "embalmer_priest",
+      "name": "Embalmer Priest",
+      "role": "미라 방부처리 사제 (Per-Nefer)",
+      "group": "ancient",
+      "groupLabel": "고대 이집트인 유형",
+      "heightCm": 174,
+      "sheet": "characters/sheets_individual/embalmer_priest.png",
+      "scenes": [
+        261,
+        262,
+        263,
+        270,
+        285,
+        337
+      ],
+      "evidence": "미라 제작과 장례 의식을 집전하는 사제. 의식 시 자칼 머리 아누비스 가면을 착용함.",
+      "visual": "30대 후반 이집트 사제(174cm), 삭발한 머리, 엄숙한 표정, 흰색 린넨 사제 앞치마와 대각선 어깨 띠, 파피루스 샌들.",
+      "prompt": "Ancient Egyptian embalmer priest (174cm), Egyptian man in his late 30s with clean-shaven head, bronze skin, solemn expression, wearing a traditional white linen priestly wrap skirt and diagonal white linen sash across the chest, woven papyrus sandals"
+    },
+    {
+      "id": "egyptian_farmer",
+      "name": "Ancient Egyptian Farmer",
+      "role": "나일강 농부 · 계절 피라미드 노동자",
+      "group": "ancient",
+      "groupLabel": "고대 이집트인 유형",
+      "heightCm": 171,
+      "sheet": "characters/sheets_individual/egyptian_farmer.png",
+      "scenes": [
+        52,
+        55,
+        105,
+        115,
+        395,
+        398
+      ],
+      "evidence": "나일강 범람기에 농사를 짓고, 범람으로 농한기가 되면 숙련 노동자로 피라미드 건설에 참여한 일반 백성.",
+      "visual": "30대 이집트 농부(171cm), 햇볕에 그을린 구릿빛 피부, 짧은 검은 머리, 거친 천연 흰색 린넨 짧은 킬트, 맨발.",
+      "prompt": "Ancient Egyptian farmer and seasonal pyramid builder (171cm), sun-tanned Egyptian man in his 30s with short coarse black hair, lean muscular build, wearing a simple unbleached off-white linen knee-length wrap kilt, barefoot"
+    }
+  ]
+}
